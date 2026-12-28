@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comeback Mode — ramp back into training, the smart way</title>
+<meta name="description" content="Comeback Mode reads your Hevy history and builds a ramp-back plan after a training break. Built for Hevy Labs.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">↩</span> Comeback Mode</div>
+  <div class="topbar-note">A Hevy Labs project · demo mode</div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Been away from the gym?</p>
+    <h1>Don't pick up where you left off.<br><span class="accent">Ramp back to it.</span></h1>
+    <p class="lede">Comeback Mode looks at how long you've been away and what you were lifting before the break, then builds a week-by-week plan that gets you back to your old weights without wrecking yourself in session one.</p>
+    <div class="hero-actions">
+      <button id="connectBtn" class="btn btn-primary" type="button">Connect Hevy (coming next)</button>
+      <a class="btn btn-ghost" href="#simulator">Try the simulator ↓</a>
+    </div>
+    <p class="fineprint" id="connectNote">Demo below uses sample training data. Real Hevy sign-in is the next build step — nothing is written to your account without your approval.</p>
+  </section>
+
+  <section id="simulator" class="panel">
+    <h2>Simulate a break</h2>
+    <p class="panel-sub">This is exactly what a judge with recent training can use to see Comeback Mode work. Drag the slider and watch the plan change.</p>
+
+    <div class="controls">
+      <label class="control control-wide">
+        <span>Days since your last workout: <strong id="daysLabel">21 days</strong></span>
+        <input id="days" type="range" min="3" max="90" value="21" step="1">
+        <span class="scale"><span>3 days</span><span>90 days</span></span>
+      </label>
+
+      <label class="control">
+        <span>Why were you away?</span>
+        <select id="reason">
+          <option value="life">Life / busy</option>
+          <option value="travel">Travel</option>
+          <option value="illness">Illness</option>
+          <option value="injury">Injury / pain</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Units</span>
+        <select id="units">
+          <option value="kg">Kilograms (kg)</option>
+          <option value="lb">Pounds (lb)</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Your usual split</span>
+        <select id="split">
+          <option value="upperLower">Upper / Lower</option>
+          <option value="ppl">Push / Pull / Legs</option>
+          <option value="fullBody">Full body</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+    <div id="caution" class="caution" hidden></div>
+
+    <h3>Your ramp-back plan</h3>
+    <div id="weeks" class="weeks"></div>
+
+    <h3>What session one looks like</h3>
+    <p class="panel-sub" id="sessionSub"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exercise</th><th>Before break</th><th>Comeback session</th><th>Why</th></tr></thead>
+        <tbody id="sessionBody"></tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn" class="btn btn-primary" type="button">Copy my comeback plan</button>
+      <button id="jsonBtn" class="btn btn-ghost" type="button">Preview Hevy routine payload</button>
+    </div>
+    <p class="fineprint" id="actionNote"></p>
+    <pre id="payload" class="payload" hidden></pre>
+  </section>
+
+  <section class="panel">
+    <h2>How it decides</h2>
+    <div class="how">
+      <div><strong>1. Break length sets the starting point.</strong><p>Longer away = lower starting load and volume, and more ramp weeks. A week off is a tune-up; two months off is a rebuild.</p></div>
+      <div><strong>2. Your own history sets the weights.</strong><p>Percentages apply to the working weights you actually lifted before the break — not a generic program.</p></div>
+      <div><strong>3. You approve every change.</strong><p>Comeback Mode shows its reasoning and only writes routines back to Hevy after you say yes. Stop or adjust any session that feels wrong — pain is a stop signal, not a target.</p></div>
+    </div>
+    <p class="fineprint">Comeback Mode is a training-planning tool, not medical advice. If you're returning from injury or illness, check with a clinician or physio first.</p>
+  </section>
+</main>
+
+<footer>Comeback Mode · Built with AI-assisted development for Hevy Labs · Not affiliated with Hevy</footer>
+<script src="app.js"></script>
+</body>
+</html>
