@@ -296,7 +296,19 @@ $("saveBtn").addEventListener("click", async () => {
   const p = currentPlan;
   if (!p || p.splitKey !== "hevy") return;
   const title = `${p.splitLabel} — Comeback Week 1`;
-  if (!confirm(`Save "${title}" as a new routine in your Hevy account?\n\n${Math.round(p.ramp.weeks[0] * 100)}% of your pre-break weights, session one only. Nothing else in Hevy changes.`)) return;
+  if ($("saveBtn").dataset.armed !== "1") {
+    $("saveBtn").dataset.armed = "1";
+    $("saveBtn").textContent = "Tap again to save to Hevy";
+    $("actionNote").textContent =
+      `Save "${title}" as a new routine in your Hevy account? ${Math.round(p.ramp.weeks[0] * 100)}% of your pre-break weights, session one only. Nothing else in Hevy changes. Tap the button again to confirm.`;
+    setTimeout(() => {
+      $("saveBtn").dataset.armed = "";
+      $("saveBtn").textContent = "Save session one to Hevy";
+    }, 120000);
+    return;
+  }
+  $("saveBtn").dataset.armed = "";
+  $("saveBtn").textContent = "Save session one to Hevy";
   $("saveBtn").disabled = true;
   $("actionNote").textContent = "Saving to Hevy…";
   try {

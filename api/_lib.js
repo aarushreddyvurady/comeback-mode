@@ -92,6 +92,8 @@ async function hevyFetch(token, path, options = {}) {
   if (!r.ok) {
     const err = new Error(`Hevy API ${path} failed (${r.status})`);
     err.status = r.status;
+    err.detail = JSON.stringify(body).slice(0, 500);
+    console.error(err.message, err.detail);
     throw err;
   }
   return body;
