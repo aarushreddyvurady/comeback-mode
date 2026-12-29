@@ -27,7 +27,7 @@
 
   <section id="simulator" class="panel">
     <h2>Simulate a break</h2>
-    <p class="panel-sub">This is exactly what a judge with recent training can use to see Comeback Mode work. Drag the slider and watch the plan change.</p>
+    <p class="panel-sub">This is exactly what a judge with recent training can use to see Comeback Mode work. Drag the slider, then edit the “Before break” weights below to your own numbers — the whole plan recalculates around you, no Hevy login needed.</p>
 
     <div class="controls">
       <label class="control control-wide">
@@ -74,7 +74,7 @@
     <p class="panel-sub" id="sessionSub"></p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Exercise</th><th>Before break</th><th>Comeback session</th><th>Why</th></tr></thead>
+        <thead><tr><th>Exercise</th><th>Before break (edit me)</th><th>Comeback session</th><th>Why</th></tr></thead>
         <tbody id="sessionBody"></tbody>
       </table>
     </div>
@@ -82,6 +82,8 @@
     <div class="actions">
       <button id="copyBtn" class="btn btn-primary" type="button">Copy my comeback plan</button>
       <button id="jsonBtn" class="btn btn-ghost" type="button">Preview Hevy routine payload</button>
+      <button id="shareBtn" class="btn btn-ghost" type="button">Copy share link for this plan</button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Reset demo weights</button>
     </div>
     <p class="fineprint" id="actionNote"></p>
     <pre id="payload" class="payload" hidden></pre>

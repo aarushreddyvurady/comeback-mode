@@ -50,3 +50,7 @@ td .new{color:var(--accent);font-weight:800}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .how p{color:var(--muted)}
 footer{color:var(--muted);text-align:center;padding:28px 20px 40px;font-size:.9rem}
+
+.weight-edit{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.weight-input{width:84px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 8px;font-size:.95rem;font-weight:700}
+.weight-input:focus{outline:2px solid var(--accent);outline-offset:1px}

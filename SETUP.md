@@ -13,9 +13,8 @@ Copy-paste values for https://developers.hevy.com/apps
   - `modify-routine`
   - `read-exercise`
 - **Redirect URIs:**
-  - `http://localhost:8000/oauth/callback` (local testing)
-  - Production redirect URI to add once hosting is chosen, e.g.
-    `https://<our-app-domain>/oauth/callback`
+  - `https://comeback-mode-rho.vercel.app/oauth/callback` (production)
+  - `http://localhost:8000/oauth/callback` (local testing, if the form allows it)
 - **Webhook URL:** leave blank for now (optional; can add later)
 
 ## After creating the app

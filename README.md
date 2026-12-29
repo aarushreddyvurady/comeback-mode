@@ -15,6 +15,8 @@ The builder (Aarush) started with 0 coding experience.
 
 - ✅ Interactive prototype with demo data + "simulate a break" mode (so judges
   with recent training can still see it work)
+- ✅ Editable pre-break weights + shareable plan links (anyone can try it with
+  their own numbers before Hevy sign-in is wired up)
 - ⬜ Hevy OAuth app (developer portal) + real API data
   (workouts, routines, exercise history)
 - ⬜ Write approved comeback routines back to Hevy
