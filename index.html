@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comeback Mode — ramp back into training, the smart way</title>
 <meta name="description" content="Comeback Mode reads your Hevy history and builds a ramp-back plan after a training break. Built for Hevy Labs.">
+<meta property="og:title" content="Comeback Mode — ramp back into training, the smart way">
+<meta property="og:description" content="Been away from the gym? Comeback Mode reads your Hevy history and builds a week-by-week ramp back to your old weights.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://comeback-mode-rho.vercel.app">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111627'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23a3e635' font-family='sans-serif' font-weight='bold'%3E%E2%86%A9%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark">↩</span> Comeback Mode</div>
-  <div class="topbar-note">A Hevy Labs project · demo mode</div>
+  <div class="topbar-note">A Hevy Labs project</div>
 </header>
 
 <main>
@@ -32,8 +37,8 @@
     <div class="controls">
       <label class="control control-wide">
         <span>Days since your last workout: <strong id="daysLabel">21 days</strong></span>
-        <input id="days" type="range" min="3" max="90" value="21" step="1">
-        <span class="scale"><span>3 days</span><span>90 days</span></span>
+        <input id="days" type="range" min="1" max="90" value="21" step="1">
+        <span class="scale"><span>1 day</span><span>90 days</span></span>
       </label>
 
       <label class="control">
@@ -84,7 +89,8 @@
       <button id="copyBtn" class="btn btn-primary" type="button">Copy my comeback plan</button>
       <button id="jsonBtn" class="btn btn-ghost" type="button">Preview Hevy routine payload</button>
       <button id="shareBtn" class="btn btn-ghost" type="button">Copy share link for this plan</button>
-      <button id="resetBtn" class="btn btn-ghost" type="button">Reset demo weights</button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Reset weights</button>
+      <button id="disconnectBtn" class="btn btn-ghost" type="button" hidden>Disconnect Hevy</button>
     </div>
     <p class="fineprint" id="actionNote"></p>
     <pre id="payload" class="payload" hidden></pre>
@@ -97,6 +103,7 @@
       <div><strong>2. Your own history sets the weights.</strong><p>Percentages apply to the working weights you actually lifted before the break — not a generic program.</p></div>
       <div><strong>3. You approve every change.</strong><p>Comeback Mode shows its reasoning and only writes routines back to Hevy after you say yes. Stop or adjust any session that feels wrong — pain is a stop signal, not a target.</p></div>
     </div>
+    <p class="fineprint">Privacy: Comeback Mode asks Hevy only for your workouts, routines, and exercise list. Your sign-in token stays in an encrypted cookie in your browser — there's no Comeback Mode account and no database of your training. Disconnect any time with the button above.</p>
     <p class="fineprint">Comeback Mode is a training-planning tool, not medical advice. If you're returning from injury or illness, check with a clinician or physio first.</p>
   </section>
 </main>

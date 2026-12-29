@@ -271,8 +271,17 @@ async function loadHevy() {
       splitSel.prepend(opt);
     }
     splitSel.value = "hevy";
-    $("days").value = String(Math.min(90, Math.max(3, s.daysSince)));
+    $("days").value = String(Math.min(90, Math.max(1, s.daysSince)));
+    // Weights logged in lb arrive as odd kg numbers (83.9 kg = 185 lb).
+    // If most convert back to round 5 lb steps, default to pounds.
+    const weighted = s.exercises.filter((ex) => ex.weightKg > 0);
+    const lbLike = weighted.filter((ex) => {
+      const lb = ex.weightKg * 2.20462;
+      return Math.abs(lb - Math.round(lb / 5) * 5) < 0.6;
+    }).length;
+    if (weighted.length && lbLike / weighted.length >= 0.6) $("units").value = "lb";
     $("saveBtn").hidden = false;
+    $("disconnectBtn").hidden = false;
     $("connectNote").textContent =
       `Connected as ${me.username}. Last workout was ${s.daysSince} day${s.daysSince === 1 ? "" : "s"} ago` +
       (s.lastWorkout ? ` (${s.lastWorkout.title})` : "") +
@@ -359,7 +368,7 @@ $("shareBtn").addEventListener("click", async () => {
 (function loadFromUrl() {
   const q = new URLSearchParams(location.search);
   if (!q.has("d")) return;
-  const days = Math.min(90, Math.max(3, Number(q.get("d")) || 21));
+  const days = Math.min(90, Math.max(1, Number(q.get("d")) || 21));
   $("days").value = String(days);
   if (["life", "travel", "illness", "injury"].includes(q.get("r"))) $("reason").value = q.get("r");
   if (["kg", "lb"].includes(q.get("u"))) $("units").value = q.get("u");
@@ -373,3 +382,8 @@ $("shareBtn").addEventListener("click", async () => {
 render();
 
 loadHevy();
+
+$("disconnectBtn").addEventListener("click", async () => {
+  await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  location.href = location.pathname;
+});
