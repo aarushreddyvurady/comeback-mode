@@ -17,10 +17,12 @@ The builder (Aarush) started with 0 coding experience.
   with recent training can still see it work)
 - ✅ Editable pre-break weights + shareable plan links (anyone can try it with
   their own numbers before Hevy sign-in is wired up)
-- ⬜ Hevy OAuth app (developer portal) + real API data
-  (workouts, routines, exercise history)
-- ⬜ Write approved comeback routines back to Hevy
-- ⬜ Test with real accounts (up to 10 before review), deploy, screenshots
+- ✅ Hevy OAuth app created + sign-in wired up (serverless functions in
+  `api/`, tokens only in an encrypted httpOnly cookie)
+- ✅ Real API data: break length + pre-break weights from your last session
+- ✅ Write approved comeback routine back to Hevy (only after you confirm)
+- ✅ Deployed: https://comeback-mode-rho.vercel.app
+- ⬜ Test with real accounts (up to 10 before review), screenshots
 - ⬜ Submit by **2027-01-16 23:59 PST**
 
 ## Run the prototype
