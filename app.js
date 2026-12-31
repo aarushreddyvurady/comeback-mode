@@ -89,8 +89,12 @@ function effectiveWeightKg(splitKey, idx, ex) {
 }
 function displayWeight(kg, units) {
   if (kg <= 0) return 0;
-  const v = units === "lb" ? kg * 2.20462 : kg;
-  return Math.round(v * 10) / 10;
+  if (units === "lb") {
+    const lb = kg * 2.20462;
+    const nearest5 = Math.round(lb / 5) * 5;
+    return Math.abs(lb - nearest5) < 2 ? nearest5 : Math.round(lb * 10) / 10;
+  }
+  return Math.round(kg * 10) / 10;
 }
 function toKg(value, units) {
   return units === "lb" ? value / 2.20462 : value;

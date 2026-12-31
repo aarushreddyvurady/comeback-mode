@@ -49,8 +49,8 @@ zero coding experience.
 - [x] OAuth app created (4 least-privilege scopes)
 - [x] Live link judges can open without an account
 - [x] Public repo
-- [ ] Test save-routine write with a real account
-- [ ] 3 screenshots
+- [x] Test save-routine write with a real account (2026-12-29; free-account 4-routine limit found and handled)
+- [x] 3 screenshots
 - [ ] Apply for integration review if needed before public launch
-- [ ] Submit form before 2027-01-16 23:59 PST
+- [x] Submitted by Aarush on 2026-12-29 (Insight category, Typeform intake)
 - [ ] Share for Community Choice (genuine connected users, counted Jan 19)
